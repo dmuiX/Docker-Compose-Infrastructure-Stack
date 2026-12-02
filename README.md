@@ -9,7 +9,7 @@ Docker Compose configurations for a single-host homelab: Active Directory, LDAP-
 ## 🤔 Why this stack?
 
 **Why Docker Compose instead of Kubernetes?**
-Compose keeps service management straightforward on one host without adding a cluster control plane. I use a separate [Talos Kubernetes cluster](https://github.com/dmuiX/k8s-cluster-talos) for learning and testing; this stack deliberately uses a simpler single-host model. Resource usage depends on the services and workload, and this extract does not provide failover.
+Compose keeps service management straightforward on one host without adding a cluster control plane. I run a separate [K3s Kubernetes cluster](https://github.com/dmuiX/k3s-on-omv-infra) (which replaced an earlier [Talos setup](https://github.com/dmuiX/k8s-cluster-talos)) for Kubernetes workloads; this stack deliberately uses a simpler single-host model. Resource usage depends on the services and workload, and this extract does not provide failover.
 
 **Why Authelia instead of Keycloak?**
 Authelia's configuration-driven approach fits the authentication needs here: LDAP-backed login, two-factor authentication, and support for OIDC. SWAG can delegate access checks to Authelia for explicitly protected routes. Application-native OIDC is a separate integration, and its configuration is incomplete in this public extract.
